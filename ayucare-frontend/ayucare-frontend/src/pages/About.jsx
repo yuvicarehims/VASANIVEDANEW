@@ -1,7 +1,20 @@
 // src/pages/About.jsx
-
+import { useEffect, useState } from "react";
 export default function About() {
+	
+	const [employee, setEmployee] = useState({});
+
+		  useEffect(() => {
+
+		    fetch("http://localhost:8080/api/employee")
+		      .then(res => res.json())
+		      .then(data => setEmployee(data));
+
+		  }, []);
   return (
+	<>
+<h1>{employee.name}</h1>
+	
     <div style={{ padding: '4rem 2rem', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif', color: '#1f2937' }}>
       
       <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
@@ -44,5 +57,6 @@ export default function About() {
       </div>
 
     </div>
+	</>
   );
 }

@@ -77,7 +77,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminAppointments from './pages/AdminAppointments'; 
 import AdminBlogs from './pages/AdminBlogs';       
 import AdminSettings from './pages/AdminSettings'; // ✅ Added Content Manager page import
-
+import { useEffect, useState } from "react";
 // Authentication Router Guard Component
 function ProtectedAdminRoute({ children }) {
   const isAuthenticated = localStorage.getItem('isAdminAuthenticated') === 'true';
@@ -85,8 +85,23 @@ function ProtectedAdminRoute({ children }) {
 }
 
 function App() {
+	
+	const [message, setMessage] = useState("");
+
+	useEffect(() => {
+
+	  fetch("http://localhost:8080/api/hello")
+	    .then(res => res.text())
+	    .then(data => setMessage(data));
+
+	}, []);
+	
   return (
+	
+	
     <>
+	<h2>{message}</h2>
+	     
       <Navbar />
 
       <div style={{ width: '100%', minHeight: '85vh', backgroundColor: '#f9fafb' }}>
@@ -142,6 +157,8 @@ function App() {
 
       <Footer />
     </>
+	
+	
   );
 }
 
