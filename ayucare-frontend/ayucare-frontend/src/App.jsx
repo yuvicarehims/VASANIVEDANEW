@@ -61,6 +61,9 @@ import Home from './pages/Home';
 import Diet from './pages/Diet';
 import Doctors from './pages/Doctors';
 import Contact from './pages/Contact';
+import Piya from './pages/Piya';
+import UploadImage from './pages/UploadImage';
+import UploadBlogs from './pages/Uploadblogs';
 
 // Content Views
 import AyurvedicServices from './pages/AyurvedicServices';
@@ -116,7 +119,10 @@ function App() {
           <Route path="/product" element={<Product />} />
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/doctors" element={<Doctors />} />
+		  <Route path="/hello1" element={<Piya />} />
           <Route path="/contact" element={<Contact />} />
+		  <Route path="/upload-image" element={<UploadImage />} />
+		  <Route path="/upload-blog" element={<UploadBlogs />} />
 
           <Route path="/login" element={<Login />} />
 

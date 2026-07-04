@@ -1,7 +1,6 @@
-
 // src/pages/Product.jsx
 
-export default function Product() {
+/*export default function Product() {
   
   const flagshipProduct = {
     name: "Saundarya Face Pack",
@@ -13,7 +12,7 @@ export default function Product() {
   return (
     <div style={{ padding: '4rem 2rem', maxWidth: '1200px', margin: '0 auto', fontFamily: 'sans-serif', color: '#1f2937' }}>
       
-      {/* Section Header */}
+      { Section Header }
       <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
         <span style={{ color: '#059669', fontWeight: 'bold', textTransform: 'uppercase', letterSpacing: '0.05em', fontSize: '0.9rem' }}>
           Our Wellness Range
@@ -26,10 +25,10 @@ export default function Product() {
         </p>
       </div>
 
-      {/* Grid: Left Flagship Product Card vs Right Upcoming Release Card */}
+      { Grid: Left Flagship Product Card vs Right Upcoming Release Card }
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(450px, 1fr))', gap: '4rem', alignItems: 'start' }}>
         
-        {/* 1. CURRENT AVAILABLE FLAGSHIP PRODUCT BLOCK */}
+        { 1. CURRENT AVAILABLE FLAGSHIP PRODUCT BLOCK }
         <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e5e7eb', overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.05)' }}>
           <div style={{ padding: '2rem', textAlign: 'center', backgroundColor: '#f0fdf4' }}>
             <span style={{ backgroundColor: '#059669', color: 'white', padding: '0.3rem 0.8rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase' }}>
@@ -39,8 +38,8 @@ export default function Product() {
             <p style={{ color: '#b45309', margin: '0', fontWeight: '600', fontSize: '0.95rem', fontStyle: 'italic' }}>{flagshipProduct.tagline}</p>
           </div>
           
-          {/* Displaying WhatsApp Image 2026-06-12 at 11.11.26 AM.jpg */}
-		{ /* src="/images/saundarya-facepack.jpg" */}
+          { Displaying WhatsApp Image 2026-06-12 at 11.11.26 AM.jpg }
+		{  src="/images/saundarya-facepack.jpg" }
           <div style={{ width: '100%', height: '500px', backgroundColor: '#f9fafb', display: 'flex', justifyContent: 'center', padding: '1rem' }}>
             <img 
 			  src= {`${import.meta.env.BASE_URL}images/saundarya-facepack.jpg`}
@@ -74,7 +73,7 @@ export default function Product() {
           </div>
         </div>
 
-        {/* 2. UPCOMING PRODUCTS LAUNCH DRAWER */}
+        { 2. UPCOMING PRODUCTS LAUNCH DRAWER }
         <div style={{ backgroundColor: '#ffffff', borderRadius: '16px', border: '1px solid #e5e7eb', overflow: 'hidden', boxShadow: '0 10px 15px -3px rgba(0,0,0,0.04)' }}>
           <div style={{ padding: '2rem', textAlign: 'center', backgroundColor: '#fff7ed' }}>
             <span style={{ backgroundColor: '#ea580c', color: 'white', padding: '0.3rem 0.8rem', borderRadius: '4px', fontSize: '0.75rem', fontWeight: '700', textTransform: 'uppercase' }}>
@@ -84,7 +83,7 @@ export default function Product() {
             <p style={{ color: '#6b7280', margin: '0', fontSize: '0.95rem' }}>Something Natural. Something Transformational.</p>
           </div>
 
-          {/* Displaying WhatsApp Image 2026-06-12 at 11.11.26 AM (1).jpg */}
+          { Displaying WhatsApp Image 2026-06-12 at 11.11.26 AM (1).jpg }
           <div style={{ width: '100%', height: '500px', backgroundColor: '#f9fafb', display: 'flex', justifyContent: 'center', padding: '1rem' }}>
             <img 
               src= {`${import.meta.env.BASE_URL}images/product-launch-teaser.jpg`} 
@@ -111,4 +110,138 @@ export default function Product() {
 
     </div>
   );
-}
+}*/
+
+
+
+
+import { useEffect, useState } from "react";
+
+export default function Product() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    fetch("http://localhost:8080/api/all")
+      .then((res) => res.json())
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      });
+  }, []);
+  
+  if (loading) {
+      return <h2 style={{ textAlign: "center" }}>Loading...</h2>;
+    }
+
+    if (products.length === 0) {
+      return <p style={{ textAlign: "center" }}>No products found</p>;
+    }
+  
+  return (
+    <div
+      style={{
+        padding: "4rem 2rem",
+        maxWidth: "1200px",
+        margin: "0 auto",
+        fontFamily: "sans-serif",
+        color: "#1f2937",
+      }}
+    >
+      {/* HEADER */}
+      <div style={{ textAlign: "center", marginBottom: "4rem" }}>
+        <h1 style={{ color: "#065f46", fontSize: "2.5rem", fontWeight: "800" }}>
+          Vasani Veda Formulations
+        </h1>
+        <p style={{ color: "#6b7280" }}>
+          Explore our professionally prepared skincare solutions
+        </p>
+      </div>
+
+      {/* PRODUCTS GRID */}
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(450px, 1fr))",
+          gap: "4rem",
+        }}
+      >
+        {products.map((p) => (
+          <div
+            key={p.id}
+            style={{
+              backgroundColor: "#fff",
+              borderRadius: "16px",
+              border: "1px solid #e5e7eb",
+              boxShadow: "0 10px 15px rgba(0,0,0,0.05)",
+              overflow: "hidden",
+            }}
+          >
+            {/* TITLE */}
+			<div
+			  style={{
+			    padding: "2rem",
+			    textAlign: "center",
+			    backgroundColor: "#f0fdf4", // light background
+			    borderRadius: "12px"
+			  }}
+			>
+			  <h2 style={{ color: "#065f46", fontSize: "1.8rem", marginBottom: "0.5rem" }}>
+			    {p.title}
+			  </h2>
+
+			  <p
+			    style={{
+			      color: "#b45309",
+			      fontStyle: "italic",
+			      margin: 0,
+			      fontSize: "0.95rem"
+			    }}
+			  >
+			    {p.tagline}
+			  </p>
+			</div>
+
+            {/* IMAGE */}
+            <div
+              style={{
+                width: "100%",
+                height: "500px",
+                display: "flex",
+                justifyContent: "center",
+                padding: "1rem",
+                backgroundColor: "#f9fafb",
+              }}
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}images/${p.imageName}`}
+                alt={p.title}
+				
+                style={{
+                  maxHeight: "100%",
+                  maxWidth: "100%",
+                  objectFit: "contain",
+                  borderRadius: "8px",
+                }}
+              />
+            </div>
+
+            {/* DESCRIPTION (optional if backend gives it) */}
+			<div style={{ padding: "2rem" }}>
+			  <div
+			    style={{ color: "#4b5563", lineHeight: "1.6" }}
+			    dangerouslySetInnerHTML={{
+			      __html: p.description ? String(p.description) : ""
+			    }}
+			  />
+			</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+  }

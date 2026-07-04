@@ -6,6 +6,7 @@ import { getWebsiteContent } from '../services/websiteContent';
 export default function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const content = getWebsiteContent();
+  const [popupOpen, setPopupOpen] = useState(false);
 
   return (
     <nav style={{ backgroundColor: '#ffffff', color: '#be185d', position: 'sticky', top: '0', zIndex: '100', boxShadow: '0 4px 6px -1px rgba(0,0,0,0.05)', borderBottom: '1px solid #fbcfe8' }}>
@@ -77,6 +78,79 @@ export default function Navbar() {
           <Link to="/photos" style={{ color: '#be185d', textDecoration: 'none', fontWeight: '600' }}>Photos</Link>
           <Link to="/product" style={{ color: '#be185d', textDecoration: 'none', fontWeight: '600' }}>Product</Link>
           <Link to="/testimonials" style={{ color: '#be185d', textDecoration: 'none', fontWeight: '600' }}>Testimonials</Link>
+		  <span
+		  
+		         onClick={() => setPopupOpen(true)}
+		         style={{
+		           color: "#be185d",
+		           cursor: "pointer",
+		           fontWeight: "600"
+		         }}
+		       >
+		         Page Edit
+		       </span>
+
+		       {popupOpen && (
+		         <div
+		           style={{
+		             position: "fixed",
+		             inset: 0,
+		             background: "rgba(0,0,0,0.4)",
+		             display: "flex",
+		             justifyContent: "center",
+		             alignItems: "center"
+		           }}
+		         >
+		           <div
+		             style={{
+		               background: "#fff",
+		               width: "300px",
+		               borderRadius: "8px",
+		               padding: "20px"
+		             }}
+		           >
+		             <h3>Page Edit</h3>
+
+		             <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+
+					 <Link
+					    to="/upload-image"
+					    onClick={() => setPopupOpen(false)}
+					    style={{ textDecoration: "none" }}
+					  >
+					    🖼 Upload Image
+					  </Link>
+
+					  <Link
+					    to="/upload-blogs"
+					    onClick={() => setPopupOpen(false)}
+					    style={{ textDecoration: "none" }}
+					  >
+					    📝 Edit Blogs
+					  </Link>
+
+					  <Link
+					    to="/upload-pdf"
+					    onClick={() => setPopupOpen(false)}
+					    style={{ textDecoration: "none" }}
+					  >
+					    📄 Upload PDF
+					  </Link>
+
+					  
+
+		             </div>
+
+		             <br />
+
+		             <button onClick={() => setPopupOpen(false)}>
+		               Close
+		             </button>
+
+		           </div>
+		         </div>
+		       )}
+		     
           
           {/* High-Contrast Action Button */}
           <Link to="/contact" style={{ color: 'white', textDecoration: 'none', backgroundColor: '#be185d', padding: '0.5rem 1.2rem', borderRadius: '6px', fontWeight: 'bold', boxShadow: '0 2px 4px rgba(190,24,93,0.2)' }}>
